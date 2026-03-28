@@ -1,0 +1,26 @@
+AI Unified Task Intelligence System — Project Definition
+
+Overview
+The AI Unified Task Intelligence System is an AI powered productivity solution designed for senior leadership such as CTOs and CEOs who operate across multiple communication channels simultaneously. The system listens, reads, and understands conversations happening across all connected platforms and automatically generates tasks and to-do items from them — eliminating the need to manually create and track action items from discussions that happen throughout the day.
+
+Problem Statement
+Senior leaders communicate across many channels in a single day — emails, Slack, Microsoft Teams, WhatsApp, Google Meet, and face to face verbal conversations. Every one of these interactions can contain action items, decisions, follow-ups, and commitments. Today none of these are automatically captured. The leader or their team has to manually remember, note down, and create tasks from what was discussed. This leads to missed action items, forgotten commitments, and important decisions falling through the cracks. There is no single place where everything discussed across all channels is turned into a structured and trackable task list.
+
+What the System Will Do
+The system will connect to the communication channels the leader uses daily and continuously monitor conversations across all of them. Using AI it will identify what is an actionable task versus what is general discussion, automatically create tasks and to-do items from identified action points, assign context to each task such as which channel it came from, who was involved, and what the deadline or priority appears to be, and present everything in a unified task dashboard.
+For verbal conversations the system will use a device — such as a phone or a small dedicated recording device — to listen to the discussion, transcribe it in real time, and extract tasks from what was spoken just as it would from any other channel.
+When a task is marked as done — whether the leader says it verbally, replies on any connected channel saying it is complete, or explicitly marks it — the AI will recognize this and automatically update the task status to done across the unified dashboard.
+
+What the Team Needs to Decide
+The two people working on this PoC need to sit together and take the following decisions before they start building. They should do their own research, experiment, take help from AI where needed, and come to a conclusion together.
+Language and Tools — Decide what language and tools the system will be built with end to end. Research what is available, what fits best with the team's existing stack, and what the team is confident maintaining long term.
+Architecture — Decide how the system is structured at a high level. It should be designed for enterprise scale from day one — meaning performance, reliability, security, and future growth must be considered in the design from the start and not added later. Given that this system deals with highly sensitive leadership communications the architecture must treat security and data privacy as a first class concern.
+Channel Integration Strategy — Decide which channels will be connected in the PoC and how. Each platform — email, Slack, Teams, WhatsApp, Google Meet — has its own API and integration mechanism. The team needs to decide which ones to prioritize for the PoC and how the system will authenticate and read from them securely.
+AI Task Extraction — Decide which AI model and approach will be used to read conversations and intelligently distinguish between an actionable task and general discussion. The AI needs to understand context, not just keywords — a message saying "let's think about this" is not a task, but "can you send me the report by Friday" is.
+Verbal Conversation Processing — Decide what device and mechanism will be used to capture verbal conversations, how real time transcription will work, and how the transcribed text feeds into the same AI task extraction pipeline as other channels.
+Task Completion Detection — Decide how the AI will recognize across any channel that a previously created task has been completed — whether through an explicit statement, a reply, or a verbal confirmation — and automatically update the task status.
+Unified Dashboard — Decide how all tasks from all channels will be presented in one place, how they will be organized, filtered, and prioritized, and how the leader interacts with them.
+
+
+Expected Outcome
+By the end of this PoC the team will have made all the above decisions, documented them, and built a working end-to-end demonstration — where conversations from at least two connected channels and one verbal interaction are processed by AI, tasks are automatically extracted and displayed in a unified dashboard, and task completion is detected and updated automatically. This demonstration becomes the foundation for the full production build.
