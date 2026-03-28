@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "channel": "slack",
+    "sender": "Rohan",
+    "text": "Good morning everyone!",
+    "timestamp": "2024-01-15T09:00:00"
+  },
+  {
+    "id": 2,
+    "channel": "slack",
+    "sender": "Sarah",
+    "text": "Morning Rohan!",
+    "timestamp": "2024-01-15T09:01:00"
+  },
+  {
+    "id": 3,
+    "channel": "slack",
+    "sender": "Rohan",
+    "text": "Sarah can you send the Q3 summary report to the board by Friday EOD?",
+    "timestamp": "2024-01-15T09:05:00"
+  },
+  {
+    "id": 4,
+    "channel": "slack",
+    "sender": "Sarah",
+    "text": "Sure, I'll get it done by Friday.",
+    "timestamp": "2024-01-15T09:06:00"
+  },
+  {
+    "id": 5,
+    "channel": "slack",
+    "sender": "Meera",
+    "text": "Also James please review the vendor contract and share your comments before Monday.",
+    "timestamp": "2024-01-15T09:10:00"
+  },
+  {
+    "id": 6,
+    "channel": "slack",
+    "sender": "James",
+    "text": "Got it, will review by Sunday night.",
+    "timestamp": "2024-01-15T09:11:00"
+  },
+  {
+    "id": 7,
+    "channel": "slack",
+    "sender": "Rohan",
+    "text": "Great, let's catch up next week.",
+    "timestamp": "2024-01-15T09:15:00"
+  },
+  {
+    "id": 8,
+    "channel": "teams",
+    "sender": "Priya",
+    "text": "Hi team, can someone book the large conference room for Thursday 10am?",
+    "timestamp": "2024-01-15T10:00:00"
+  },
+  {
+    "id": 9,
+    "channel": "teams",
+    "sender": "Alex",
+    "text": "I'll take care of it.",
+    "timestamp": "2024-01-15T10:02:00"
+  },
+  {
+    "id": 10,
+    "channel": "teams",
+    "sender": "Priya",
+    "text": "Thanks Alex!",
+    "timestamp": "2024-01-15T10:03:00"
+  },
+  {
+    "id": 11,
+    "channel": "slack",
+    "sender": "Sarah",
+    "text": "Hey Rohan, just wanted to let you know — I've sent the Q3 report to the board.",
+    "timestamp": "2024-01-18T16:45:00"
+  },
+  {
+    "id": 12,
+    "channel": "slack",
+    "sender": "Rohan",
+    "text": "Perfect, thanks Sarah!",
+    "timestamp": "2024-01-18T16:50:00"
+  },
+  {
+    "id": 13,
+    "channel": "teams",
+    "sender": "Rohan",
+    "text": "Also, deadline for the Q3 report task — please change it to next Monday instead of Friday.",
+    "timestamp": "2024-01-15T11:00:00"
+  }
+]

@@ -1,0 +1,255 @@
+[
+  {
+    "id": 1,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Hey Sarah, did you get a chance to look at the Q3 numbers?" },
+      { "sender": "Sarah", "text": "Not yet, been tied up with the client call." },
+      { "sender": "Rohan (CEO)", "text": "Okay, can you send me the Q3 summary report by Friday EOD?" }
+    ]
+  },
+  {
+    "id": 2,
+    "channel": "email",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Hi James, following up on our call yesterday." },
+      { "sender": "Rohan (CEO)", "text": "Please review the vendor contract and share your comments before Monday." }
+    ]
+  },
+  {
+    "id": 3,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Priya", "text": "The board meeting is confirmed for next Thursday." },
+      { "sender": "Rohan (CEO)", "text": "Good. John, book the large conference room for Thursday 10am." }
+    ]
+  },
+  {
+    "id": 4,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "We need to onboard the new design agency." },
+      { "sender": "Meera", "text": "Should I send them the brand guidelines?" },
+      { "sender": "Rohan (CEO)", "text": "Yes, send them the brand guidelines and the project brief today." }
+    ]
+  },
+  {
+    "id": 5,
+    "channel": "email",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Hi Alex, the invoice for October is still pending." },
+      { "sender": "Rohan (CEO)", "text": "Please send it to the client by tomorrow morning." }
+    ]
+  },
+  {
+    "id": 6,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Sarah", "text": "The new hire starts Monday." },
+      { "sender": "Rohan (CEO)", "text": "Okay great. Can someone update the onboarding checklist before then?" }
+    ]
+  },
+  {
+    "id": 7,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "I need the product roadmap deck updated with the new timeline." },
+      { "sender": "Priya", "text": "Should I include the Q4 milestones?" },
+      { "sender": "Rohan (CEO)", "text": "Yes include Q4. Share it with me by Wednesday." }
+    ]
+  },
+  {
+    "id": 8,
+    "channel": "email",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "James, we need to follow up with the legal team about the NDA status." },
+      { "sender": "Rohan (CEO)", "text": "Can you get an update from them this week?" }
+    ]
+  },
+  {
+    "id": 9,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Meera", "text": "The website is showing the old pricing." },
+      { "sender": "Rohan (CEO)", "text": "That needs to be fixed. Alex, update the pricing page today." }
+    ]
+  },
+  {
+    "id": 10,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Sarah, prepare a short brief on the competitor analysis." },
+      { "sender": "Rohan (CEO)", "text": "I need it before the investor call on Friday." }
+    ]
+  },
+  {
+    "id": 11,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "I've been thinking about the new market strategy." },
+      { "sender": "Priya", "text": "Me too, there's a lot to consider." },
+      { "sender": "Rohan (CEO)", "text": "Let's think about this more and maybe discuss next week." }
+    ]
+  },
+  {
+    "id": 12,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Sarah", "text": "Great meeting everyone." },
+      { "sender": "Rohan (CEO)", "text": "Agreed, good discussion today." },
+      { "sender": "James", "text": "Thanks all." }
+    ]
+  },
+  {
+    "id": 13,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "That's an interesting approach." },
+      { "sender": "Meera", "text": "I thought so too, could be promising." },
+      { "sender": "Rohan (CEO)", "text": "Worth keeping in mind going forward." }
+    ]
+  },
+  {
+    "id": 14,
+    "channel": "email",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Hi John, just wanted to say the presentation yesterday was excellent." },
+      { "sender": "Rohan (CEO)", "text": "The client was very impressed." }
+    ]
+  },
+  {
+    "id": 15,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Priya", "text": "Should we consider expanding to the European market?" },
+      { "sender": "Rohan (CEO)", "text": "It's something we should probably explore at some point." },
+      { "sender": "Sarah", "text": "Agreed, maybe something to revisit in Q1." }
+    ]
+  },
+  {
+    "id": 16,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "James", "text": "I wonder if the new pricing model will work." },
+      { "sender": "Rohan (CEO)", "text": "Hard to say, we'll see how the market responds." }
+    ]
+  },
+  {
+    "id": 17,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "We discussed this in the last meeting too." },
+      { "sender": "Meera", "text": "Yes, we keep coming back to the same point." },
+      { "sender": "Rohan (CEO)", "text": "I agree with the general direction, let's keep it in mind." }
+    ]
+  },
+  {
+    "id": 18,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Sarah", "text": "Good point about the user retention issue." },
+      { "sender": "Rohan (CEO)", "text": "Yeah it's something we might want to explore more." }
+    ]
+  },
+  {
+    "id": 19,
+    "channel": "email",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Hi Priya, thanks for the update." },
+      { "sender": "Rohan (CEO)", "text": "Sounds like things are moving in the right direction." }
+    ]
+  },
+  {
+    "id": 20,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "We should probably consider a rebrand at some point." },
+      { "sender": "James", "text": "Maybe, it's worth thinking about." }
+    ]
+  },
+  {
+    "id": 21,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Someone should really look into the server performance issue." },
+      { "sender": "Priya", "text": "Yeah it's been slow lately." },
+      { "sender": "Rohan (CEO)", "text": "Let's get it sorted." }
+    ]
+  },
+  {
+    "id": 22,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Sarah", "text": "The report still isn't ready." },
+      { "sender": "Rohan (CEO)", "text": "This needs to be done soon, it's getting urgent." }
+    ]
+  },
+  {
+    "id": 23,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "We need to discuss the new pricing strategy." },
+      { "sender": "James", "text": "Should I set up a call?" },
+      { "sender": "Rohan (CEO)", "text": "Yeah let's get that on the calendar." }
+    ]
+  },
+  {
+    "id": 24,
+    "channel": "email",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "Hi Meera, I'll try to send over the feedback on the designs later today." }
+    ]
+  },
+  {
+    "id": 25,
+    "channel": "teams",
+    "conversation": [
+      { "sender": "Rohan (CEO)", "text": "The documentation is outdated." },
+      { "sender": "Alex", "text": "I know, it hasn't been touched in months." },
+      { "sender": "Rohan (CEO)", "text": "We really need to get that updated at some point." }
+    ]
+  },
+  {
+    "id": 26,
+    "channel": "slack",
+    "conversation": [
+      { "sender": "Sarah", "text": "Hey Rohan, just sharing the Q3 summary." },
+      { "sender": "Sarah", "text": "I've uploaded it to the shared drive and sent you the link." }
+    ]
+  },
+  {
+    "id": 27,
+    "channel": "teams",
+
+    "conversation": [
+      { "sender": "John", "text": "Done — conference room B is booked for Thursday 10am." }
+    ]
+  },
+  {
+    "id": 28,
+    "channel": "email",
+
+    "conversation": [
+      { "sender": "James", "text": "Hi Rohan, I've gone through the vendor contract." },
+      { "sender": "James", "text": "Added my comments in the doc — overall looks good with a few minor points flagged." }
+    ]
+  },
+  {
+    "id": 29,
+    "channel": "slack",
+
+    "conversation": [
+      { "sender": "Alex", "text": "Invoice sent to the client about an hour ago." },
+      { "sender": "Alex", "text": "CC'd you on the email." }
+    ]
+  },
+  {
+    "id": 30,
+    "channel": "teams",
+
+    "conversation": [
+      { "sender": "James", "text": "Spoke to the legal team this morning." },
+      { "sender": "James", "text": "NDA is under final review, should be done by end of week." }
+    ]
+  }
+]

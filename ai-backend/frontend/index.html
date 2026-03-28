@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Task Intelligence</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f0f2f5; height: 100vh; display: flex; flex-direction: column; }
+
+    header {
+      background: #1a1a2e; color: #fff; padding: 14px 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 600; }
+    header span { font-size: 0.75rem; background: #16213e; padding: 3px 10px; border-radius: 20px; color: #a0aec0; }
+    .you-badge { font-size: 0.75rem; margin-left: auto; color: #a0aec0; }
+    .you-badge strong { color: #fff; }
+
+    .container { display: flex; flex: 1; gap: 0; overflow: hidden; }
+
+    /* Chat Panel */
+    .chat-panel { flex: 1; display: flex; flex-direction: column; background: #fff; border-right: 1px solid #e2e8f0; }
+    .panel-header { padding: 14px 20px; border-bottom: 1px solid #e2e8f0; font-weight: 600; font-size: 0.9rem; color: #4a5568; display: flex; align-items: center; gap: 8px; }
+    .panel-header .dot { width: 8px; height: 8px; border-radius: 50%; background: #48bb78; }
+    .channel-label { margin-left: auto; font-size: 0.75rem; color: #a0aec0; font-weight: 400; }
+
+    .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .message { display: flex; flex-direction: column; max-width: 80%; }
+    .message.self { align-self: flex-end; align-items: flex-end; }
+    .message.other { align-self: flex-start; }
+    .message .meta { font-size: 0.7rem; color: #a0aec0; margin-bottom: 3px; }
+    .message .bubble { padding: 9px 13px; border-radius: 12px; font-size: 0.875rem; line-height: 1.4; }
+    .message.self .bubble { background: #667eea; color: #fff; border-bottom-right-radius: 3px; }
+    .message.other .bubble { background: #edf2f7; color: #2d3748; border-bottom-left-radius: 3px; }
+    .message .tag {
+      font-size: 0.65rem; margin-top: 3px; padding: 2px 7px; border-radius: 10px;
+      font-weight: 600; letter-spacing: 0.3px;
+    }
+    .tag.created { background: #c6f6d5; color: #276749; }
+    .tag.updated { background: #bee3f8; color: #2b6cb0; }
+    .tag.skipped { background: #e2e8f0; color: #718096; }
+
+    .ai-bubble {
+      align-self: flex-start; max-width: 85%;
+      background: #fffbeb; border: 1px solid #f6e05e;
+      border-radius: 12px; border-bottom-left-radius: 3px;
+      padding: 10px 14px; font-size: 0.875rem;
+    }
+    .ai-bubble .ai-label { font-size: 0.7rem; color: #d69e2e; font-weight: 600; margin-bottom: 6px; }
+    .ai-bubble .ai-question { color: #2d3748; margin-bottom: 10px; line-height: 1.4; }
+    .ai-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ai-option-btn {
+      padding: 5px 12px; border-radius: 6px; border: 1px solid #667eea;
+      background: #fff; color: #667eea; font-size: 0.8rem; cursor: pointer;
+    }
+    .ai-option-btn:hover { background: #667eea; color: #fff; }
+    .ai-option-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .input-area { padding: 14px 16px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: flex-end; }
+    .sender-input {
+      width: 90px; padding: 9px 11px; border: 1px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.8rem; color: #2d3748; outline: none;
+    }
+    .channel-select {
+      width: 90px; padding: 9px 8px; border: 1px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.8rem; color: #2d3748; outline: none; background: #fff;
+    }
+    .text-input {
+      flex: 1; padding: 9px 13px; border: 1px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.875rem; outline: none; resize: none; line-height: 1.4;
+    }
+    .text-input:focus, .sender-input:focus { border-color: #667eea; }
+    .send-btn {
+      padding: 9px 18px; background: #667eea; color: #fff; border: none;
+      border-radius: 8px; cursor: pointer; font-size: 0.875rem; font-weight: 500; white-space: nowrap;
+    }
+    .send-btn:hover { background: #5a67d8; }
+    .send-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+
+    /* Tasks Panel */
+    .tasks-panel { width: 360px; display: flex; flex-direction: column; background: #fff; }
+    .tasks-list { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+
+    .task-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; border-left: 3px solid #667eea; }
+    .task-card.completed { border-left-color: #48bb78; opacity: 0.75; }
+    .task-card .task-desc { font-size: 0.875rem; font-weight: 500; color: #2d3748; margin-bottom: 7px; line-height: 1.3; }
+    .task-meta { display: flex; flex-wrap: wrap; gap: 5px; }
+    .task-meta span { font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; }
+    .badge-owner { background: #ebf4ff; color: #2b6cb0; }
+    .badge-deadline { background: #fefce8; color: #92400e; }
+    .badge-channel { background: #f0fff4; color: #276749; }
+    .badge-status-pending { background: #fff5f5; color: #c53030; }
+    .badge-status-completed { background: #f0fff4; color: #276749; }
+
+    .empty-state { text-align: center; padding: 40px 20px; color: #a0aec0; font-size: 0.875rem; }
+    .empty-state div { font-size: 2rem; margin-bottom: 8px; }
+
+    .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AI Task Intelligence</h1>
+  <span>Live Demo</span>
+  <div class="you-badge">Logged in as: <strong id="currentUserLabel">Rohan</strong></div>
+</header>
+
+<div class="container">
+  <!-- Chat Panel -->
+  <div class="chat-panel">
+    <div class="panel-header">
+      <span class="dot"></span>
+      Chat
+      <span class="channel-label" id="channelLabel">#slack</span>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="input-area">
+      <input class="sender-input" id="senderInput" type="text" placeholder="Your name" value="Rohan" oninput="onIdentityChange()">
+      <select class="channel-select" id="channelSelect" onchange="onChannelChange()">
+        <option value="slack">slack</option>
+        <option value="teams">teams</option>
+        <option value="email">email</option>
+      </select>
+      <textarea class="text-input" id="messageInput" rows="1" placeholder="Type a message..."></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- Tasks Panel -->
+  <div class="tasks-panel">
+    <div class="panel-header">
+      Tasks
+      <span id="taskCount" style="background:#edf2f7;padding:2px 8px;border-radius:10px;font-size:0.7rem;margin-left:4px;color:#718096;">0</span>
+    </div>
+    <div class="tasks-list" id="tasksList">
+      <div class="empty-state">
+        <div>📋</div>
+        Tasks will appear here when detected
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const messagesEl = document.getElementById('messages');
+  const tasksEl = document.getElementById('tasksList');
+  const sendBtn = document.getElementById('sendBtn');
+
+  let renderedCount = 0;   // how many messages we've already rendered
+  let currentChannel = 'slack';
+
+  function escapeHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function currentUser() {
+    return document.getElementById('senderInput').value.trim() || 'User';
+  }
+
+  function onIdentityChange() {
+    document.getElementById('currentUserLabel').textContent = currentUser();
+    // Re-render existing messages with updated self/other alignment
+    rerenderMessages();
+  }
+
+  function onChannelChange() {
+    currentChannel = document.getElementById('channelSelect').value;
+    document.getElementById('channelLabel').textContent = '#' + currentChannel;
+    renderedCount = 0;
+    messagesEl.innerHTML = '';
+    refreshMessages();
+  }
+
+  // Store fetched messages locally so we can re-render on name change
+  let allMessages = [];
+
+  function renderMessageItem(msg, tag) {
+    const isSelf = msg.sender.toLowerCase() === currentUser().toLowerCase();
+    const div = document.createElement('div');
+    div.className = `message ${isSelf ? 'self' : 'other'}`;
+    div.dataset.sender = msg.sender;
+    div.innerHTML = `
+      <div class="meta">${escapeHtml(msg.sender)}</div>
+      <div class="bubble">${escapeHtml(msg.text)}</div>
+      ${tag ? `<div class="tag ${tag.cls}">${tag.label}</div>` : ''}
+    `;
+    return div;
+  }
+
+  function rerenderMessages() {
+    messagesEl.innerHTML = '';
+    allMessages.forEach(msg => {
+      messagesEl.appendChild(renderMessageItem(msg, null));
+    });
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  async function refreshMessages() {
+    const res = await fetch(`/messages?channel=${currentChannel}`);
+    const msgs = await res.json();
+
+    if (msgs.length > renderedCount) {
+      const newMsgs = msgs.slice(renderedCount);
+      allMessages = allMessages.concat(newMsgs);
+      newMsgs.forEach(msg => {
+        messagesEl.appendChild(renderMessageItem(msg, null));
+      });
+      renderedCount = msgs.length;
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+  }
+
+  async function sendMessage() {
+    const sender = currentUser();
+    const channel = currentChannel;
+    const text = document.getElementById('messageInput').value.trim();
+    if (!text) return;
+
+    document.getElementById('messageInput').value = '';
+    document.getElementById('messageInput').style.height = 'auto';
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = '<span class="spinner"></span>';
+
+    try {
+      const res = await fetch('/message', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sender, channel, text, timestamp: new Date().toISOString() })
+      });
+      const data = await res.json();
+
+      // Refresh messages to pick up what we just sent
+      await refreshMessages();
+
+      if (data.action === 'clarify') {
+        showClarificationBubble(data.pending_id, data.question, data.options);
+      } else {
+        // Attach task tag to the last self message
+        const selfMsgs = messagesEl.querySelectorAll('.message.self');
+        const last = selfMsgs[selfMsgs.length - 1];
+        if (last) {
+          let tag = null;
+          const actions = data.actions || [];
+          const count = actions.length;
+          if (data.stage1 === 'NO') tag = { cls: 'skipped', label: 'No task' };
+          else if (count > 1) tag = { cls: 'updated', label: `${count} tasks affected` };
+          else if (data.action === 'create') tag = { cls: 'created', label: 'Task created' };
+          else if (data.action === 'update') tag = { cls: 'updated', label: 'Task updated' };
+          if (tag) {
+            const existing = last.querySelector('.tag');
+            if (existing) existing.remove();
+            const tagEl = document.createElement('div');
+            tagEl.className = `tag ${tag.cls}`;
+            tagEl.textContent = tag.label;
+            last.appendChild(tagEl);
+          }
+        }
+      }
+
+      refreshTasks();
+    } catch (e) {
+      console.error(e);
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = 'Send';
+    }
+  }
+
+  function renderTasks(tasks) {
+    document.getElementById('taskCount').textContent = tasks.length;
+    if (tasks.length === 0) {
+      tasksEl.innerHTML = '<div class="empty-state"><div>📋</div>Tasks will appear here when detected</div>';
+      return;
+    }
+    tasksEl.innerHTML = tasks.map(t => `
+      <div class="task-card ${t.status === 'completed' ? 'completed' : ''}">
+        <div class="task-desc">${escapeHtml(t.description || '')}</div>
+        <div class="task-meta">
+          ${t.owner ? `<span class="badge-owner">👤 ${escapeHtml(t.owner)}</span>` : ''}
+          ${t.deadline ? `<span class="badge-deadline">📅 ${escapeHtml(t.deadline)}</span>` : ''}
+          <span class="badge-channel">#${escapeHtml(t.channel)}</span>
+          <span class="badge-status-${t.status}">${t.status}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function refreshTasks() {
+    const res = await fetch('/tasks');
+    renderTasks(await res.json());
+  }
+
+  function showClarificationBubble(pendingId, question, options) {
+    const bubble = document.createElement('div');
+    bubble.className = 'ai-bubble';
+    const btns = options.map((label, i) =>
+      `<button class="ai-option-btn" onclick="resolveOption('${pendingId}', ${i}, this)">${escapeHtml(label)}</button>`
+    ).join('');
+    bubble.innerHTML = `
+      <div class="ai-label">AI needs clarification</div>
+      <div class="ai-question">${escapeHtml(question)}</div>
+      <div class="ai-options">${btns}</div>
+    `;
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  async function resolveOption(pendingId, optionIndex, btnEl) {
+    const bubble = btnEl.closest('.ai-bubble');
+    bubble.querySelectorAll('.ai-option-btn').forEach(b => b.disabled = true);
+    btnEl.textContent = '✓ ' + btnEl.textContent;
+
+    const res = await fetch('/clarify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pending_id: pendingId, option_index: optionIndex })
+    });
+    const data = await res.json();
+
+    const note = document.createElement('div');
+    note.style.cssText = 'font-size:0.7rem;margin-top:6px;color:#276749;';
+    let noteText = 'Done';
+    if (data.action === 'create') noteText = 'Task created';
+    else if (data.action === 'update') noteText = 'Task updated';
+    note.textContent = noteText;
+    bubble.appendChild(note);
+    refreshTasks();
+  }
+
+  // Auto-resize textarea
+  document.getElementById('messageInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+  });
+
+  // Send on Enter
+  document.getElementById('messageInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+
+  // Poll messages + tasks every 2 seconds (picks up messages from other tabs)
+  setInterval(() => { refreshMessages(); refreshTasks(); }, 2000);
+
+  refreshMessages();
+  refreshTasks();
+</script>
+
+</body>
+</html>

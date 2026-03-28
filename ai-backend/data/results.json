@@ -1,0 +1,539 @@
+{
+  "summary": {
+    "total": 30,
+    "correct": 24,
+    "false_positives": 5,
+    "false_negatives": 0,
+    "json_failures": 0,
+    "accuracy_pct": 80.0
+  },
+  "details": [
+    {
+      "id": 1,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Send Q3 summary report to Rohan",
+        "owner": "Sarah",
+        "deadline": "Friday EOD",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 2,
+      "channel": "email",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Review the vendor contract and share comments",
+        "owner": "James",
+        "deadline": "Monday",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 3,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Book the large conference room for Thursday at 10am",
+        "owner": "John",
+        "deadline": "next Thursday at 10am",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 4,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Send brand guidelines and project brief to new design agency",
+        "owner": "Meera",
+        "deadline": "today",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 5,
+      "channel": "email",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Send the October invoice to the client",
+        "owner": "Alex",
+        "deadline": "tomorrow morning",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 6,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Update the onboarding checklist",
+        "owner": null,
+        "deadline": "Monday",
+        "confidence_score": 0.85,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 7,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Update product roadmap deck with new timeline and include Q4 milestones, then share with CEO",
+        "owner": "Priya",
+        "deadline": "Wednesday",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 8,
+      "channel": "email",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Follow up with the legal team about the NDA status and get an update",
+        "owner": "James",
+        "deadline": "This week",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 9,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Update the pricing page to show current pricing",
+        "owner": "Alex",
+        "deadline": "today",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 10,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Prepare a short brief on the competitor analysis",
+        "owner": "Sarah",
+        "deadline": "Friday before investor call",
+        "confidence_score": 0.95,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 11,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 12,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 13,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 14,
+      "channel": "email",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 15,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 16,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 17,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.95,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 18,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 19,
+      "channel": "email",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 20,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 21,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 22,
+      "channel": "teams",
+      "status": "FALSE_POSITIVE",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Complete the report",
+        "owner": "Sarah",
+        "deadline": null,
+        "confidence_score": 0.75,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 23,
+      "channel": "slack",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Set up a call to discuss the new pricing strategy",
+        "owner": "James",
+        "deadline": null,
+        "confidence_score": 0.85,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 24,
+      "channel": "email",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": "Send feedback on the designs",
+        "owner": "Rohan",
+        "deadline": "later today",
+        "confidence_score": 0.85,
+        "completion_detected": false
+      }
+    },
+    {
+      "id": 25,
+      "channel": "teams",
+      "status": "CORRECT",
+      "expected": {
+        "is_task": false,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": false,
+        "task": null,
+        "owner": null,
+        "deadline": null,
+        "confidence_score": 0.0,
+        "completion_detected": false,
+        "completed_task": null
+      }
+    },
+    {
+      "id": 26,
+      "channel": "slack",
+      "status": "FALSE_POSITIVE",
+      "expected": {
+        "is_task": false,
+        "completion_detected": true
+      },
+      "actual": {
+        "is_task": true,
+        "task": 1,
+        "owner": "Sarah",
+        "deadline": "Friday EOD",
+        "confidence_score": 0.95,
+        "completion_detected": true,
+        "completed_task": "Send Q3 summary report to Rohan"
+      }
+    },
+    {
+      "id": 27,
+      "channel": "teams",
+      "status": "FALSE_POSITIVE",
+      "expected": {
+        "is_task": false,
+        "completion_detected": true
+      },
+      "actual": {
+        "is_task": true,
+        "task": 3,
+        "owner": "John",
+        "deadline": "next Thursday at 10am",
+        "confidence_score": 0.95,
+        "completion_detected": true,
+        "completed_task": "Book the large conference room for Thursday at 10am"
+      }
+    },
+    {
+      "id": 28,
+      "channel": "email",
+      "status": "FALSE_POSITIVE",
+      "expected": {
+        "is_task": false,
+        "completion_detected": true
+      },
+      "actual": {
+        "is_task": true,
+        "task": 2,
+        "owner": "James",
+        "deadline": "Monday",
+        "confidence_score": 0.95,
+        "completion_detected": true,
+        "completed_task": "Review the vendor contract and share comments"
+      }
+    },
+    {
+      "id": 29,
+      "channel": "slack",
+      "status": "FALSE_POSITIVE",
+      "expected": {
+        "is_task": false,
+        "completion_detected": true
+      },
+      "actual": {
+        "is_task": true,
+        "task": 5,
+        "owner": "Alex",
+        "deadline": "tomorrow morning",
+        "confidence_score": 0.95,
+        "completion_detected": true,
+        "completed_task": "Send the October invoice to the client"
+      }
+    },
+    {
+      "id": 30,
+      "channel": "teams",
+      "status": "MISMATCH",
+      "expected": {
+        "is_task": true,
+        "completion_detected": false
+      },
+      "actual": {
+        "is_task": true,
+        "task": 8,
+        "owner": "James",
+        "deadline": "This week",
+        "confidence_score": 0.85,
+        "completion_detected": true,
+        "completed_task": "Follow up with the legal team about the NDA status and get an update"
+      }
+    }
+  ]
+}
